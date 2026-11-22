@@ -107,4 +107,11 @@ Pipeline runs (recorded on `MazenMrad/waiting-room-devops`):
 | +2 | Auto-deploy on tag | `release.yml` |
 | +1 | Version matrix | `ci.yml` `matrix.node: ['20','22']` |
 
+## Design notes
+
+Impeccable is installed for OpenCode in `.opencode/` (local only). Product context is in
+`PRODUCT.md`, the visual system in `DESIGN.md` with `.impeccable/design.json`, and the design
+local critique snapshot in `.impeccable/critique/` (gitignored by Impeccable). The detector is clean on the page source and on the
+rendered mobile view.
+
 See `docs/FICHE.md` for the one-page architecture/deployment/rollback sheet.
