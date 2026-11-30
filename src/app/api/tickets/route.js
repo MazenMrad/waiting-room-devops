@@ -7,14 +7,20 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
   const clientId = request.nextUrl.searchParams.get('clientId');
-  if (!clientId) {
-    return NextResponse.json({ error: 'clientId is required' }, { status: 400 });
+  const code = request.nextUrl.searchParams.get('code');
+  if (!clientId && !code) {
+    return NextResponse.json({ error: 'clientId or code is required' }, { status: 400 });
   }
 
-  const mine = await query(
-    'SELECT id, code, status, created_at FROM tickets WHERE client_id = $1 ORDER BY id DESC LIMIT 1',
-    [clientId]
-  );
+  const mine = code
+    ? await query(
+        'SELECT id, code, status, created_at FROM tickets WHERE upper(code) = upper($1) ORDER BY id DESC LIMIT 1',
+        [code]
+      )
+    : await query(
+        'SELECT id, code, status, created_at FROM tickets WHERE client_id = $1 ORDER BY id DESC LIMIT 1',
+        [clientId]
+      );
   if (mine.rows.length === 0) {
     return NextResponse.json({ ticket: null, position: 0, estimatedWaitMinutes: 0 });
   }

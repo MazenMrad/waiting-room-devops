@@ -10,5 +10,12 @@ export async function GET() {
   const counts = await query(
     "SELECT count(*)::int AS count FROM tickets WHERE status = 'waiting'"
   );
-  return NextResponse.json({ count: counts.rows[0].count, tickets: rows });
+  const served = await query(
+    "SELECT code, served_at FROM tickets WHERE status = 'served' ORDER BY served_at DESC LIMIT 1"
+  );
+  return NextResponse.json({
+    count: counts.rows[0].count,
+    tickets: rows,
+    nowServing: served.rows[0] || null,
+  });
 }

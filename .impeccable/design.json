@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-22T22:20:00.000Z",
+  "title": "Design System: Waiting Room",
+  "extensions": {
+    "colorMeta": {
+      "signal-periwinkle": { "role": "primary", "displayName": "Signal Periwinkle", "canonical": "oklch(72% 0.11 268)", "tonalRamp": ["#1b2340", "#2c3a63", "#43568a", "#6076b2", "#7e97d2", "#93aeff", "#b4c6ff", "#dfe7ff"] },
+      "dusk-glow": { "role": "neutral", "displayName": "Dusk Glow", "canonical": "oklch(22% 0.06 265)", "tonalRamp": ["#080b15", "#111830", "#1b2650", "#273661", "#35467a", "#4a5c96", "#6b7cb4", "#9aa8d4"] },
+      "edge-hover": { "role": "neutral", "displayName": "Edge Hover", "canonical": "oklch(36% 0.05 265)", "tonalRamp": ["#111728", "#1a233c", "#243052", "#2e3c66", "#3a4a75", "#4b5d8c", "#6475a3", "#8e9bc2"] },
+      "night-desk": { "role": "neutral", "displayName": "Night Desk", "canonical": "oklch(15% 0.03 265)", "tonalRamp": ["#05070f", "#0b1020", "#10172c", "#18203a", "#222c4b", "#33406a", "#4c5a88", "#7b88b3"] },
+      "panel-slate": { "role": "neutral", "displayName": "Panel Slate", "canonical": "oklch(22% 0.04 265)", "tonalRamp": ["#0a0e1b", "#0f1730", "#151c33", "#1c2543", "#263156", "#33406a", "#4c5a88", "#7b88b3"] },
+      "call-green": { "role": "status", "displayName": "Call Green", "canonical": "oklch(88% 0.14 150)", "tonalRamp": ["#10351f", "#18512f", "#247341", "#35965a", "#54bb7a", "#86efac", "#b8f7ce", "#e2fdea"] },
+      "alert-rose": { "role": "status", "displayName": "Alert Rose", "canonical": "oklch(84% 0.13 15)", "tonalRamp": ["#3d1216", "#631d23", "#8b2a32", "#b23c46", "#d35d67", "#fca5a5", "#fdc9c9", "#ffe8e8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page name only; never repeated in cards." },
+      "label": { "displayName": "Label", "purpose": "Metadata keys inside the ticket panel." }
+    },
+    "shadows": [
+      { "name": "ambient-card", "value": "0 18px 40px -26px rgba(0, 0, 0, 0.85)", "purpose": "The only shadow in the system; applied to cards." }
+    ],
+    "motion": [
+      { "name": "ticket-rise", "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Single authored moment when a ticket appears." },
+      { "name": "state-shift", "value": "140ms ease", "purpose": "Button hover and active feedback." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single main action on a card: join the queue.",
+      "html": "<button class=\"ds-btn-primary\">Join the queue</button>",
+      "css": ".ds-btn-primary { background: #93aeff; color: #0b1020; font: 700 15px 'Bricolage Grotesque', sans-serif; padding: 12px 16px; border: 0; border-radius: 10px; cursor: pointer; } .ds-btn-primary:hover { background: #b4c6ff; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #93aeff; outline-offset: 3px; } .ds-btn-primary:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary desk action: serve the next visitor.",
+      "html": "<button class=\"ds-btn-ghost\">Serve next visitor</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #f2f5ff; border: 1px solid #2a3657; font: 700 15px 'Bricolage Grotesque', sans-serif; padding: 12px 16px; border-radius: 10px; cursor: pointer; } .ds-btn-ghost:hover { background: #1c2543; border-color: #3a4a75; } .ds-btn-ghost:focus-visible { outline: 2px solid #93aeff; outline-offset: 3px; } .ds-btn-ghost:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Top-level container for one task area.",
+      "html": "<section class=\"ds-card\"><h2>Live queue</h2></section>",
+      "css": ".ds-card { background: #151c33; color: #f2f5ff; border: 1px solid #2a3657; border-radius: 16px; padding: 24px; box-shadow: 0 18px 40px -26px rgba(0,0,0,.85); font-family: 'Bricolage Grotesque', sans-serif; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Queue count and ticket state.",
+      "html": "<span class=\"ds-pill\">0 waiting</span>",
+      "css": ".ds-pill { display: inline-block; background: #202a4a; color: #b2bdda; font: 700 12px 'Bricolage Grotesque', sans-serif; padding: 4px 10px; border-radius: 999px; }"
+    },
+    {
+      "name": "Live Pill",
+      "kind": "chip",
+      "refersTo": "pill-live",
+      "description": "Active-queue variant of the status pill.",
+      "html": "<span class=\"ds-pill-live\">3 waiting</span>",
+      "css": ".ds-pill-live { display: inline-block; background: rgba(134,239,172,.14); color: #86efac; font: 700 12px 'Bricolage Grotesque', sans-serif; padding: 4px 10px; border-radius: 999px; }"
+    },
+    {
+      "name": "Ticket Panel",
+      "kind": "custom",
+      "description": "Signature component: ticket code with position, wait and status.",
+      "html": "<div class=\"ds-ticket\"><div class=\"ds-ticket-code\">A001</div><div class=\"ds-ticket-meta\"><span>Position</span><strong>1</strong></div></div>",
+      "css": ".ds-ticket { background: #0f1730; border: 1px solid #2a3657; border-radius: 12px; padding: 18px; font-family: 'Bricolage Grotesque', sans-serif; } .ds-ticket-code { color: #93aeff; font: 800 2.75rem/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: .04em; font-variant-numeric: tabular-nums; } .ds-ticket-meta span { display: block; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b2bdda; } .ds-ticket-meta strong { font-variant-numeric: tabular-nums; color: #f2f5ff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quiet civic desk",
+    "overview": "A waiting room should behave like a well-run public desk: calm, legible, and procedural without feeling cold. The interface gives every visitor the same three facts — ticket, position, wait — and gives the desk one clear action. Nothing competes with those facts. The visual world is a dark, layered slate with a single periwinkle signal. Color is information, not atmosphere. Radii are small, borders are full, and depth comes from one soft ambient shadow rather than decoration.",
+    "keyCharacteristics": [
+      "Dark slate surfaces with one rare accent",
+      "Tabular numerals for every queue number",
+      "Full borders, small radii, no one-sided accents",
+      "One authored motion on the ticket card"
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Periwinkle is the only action color. It never becomes a background for body text and never appears twice in one card.", "section": "colors" },
+      { "name": "The Status Rule", "body": "Green and rose describe system state only. They are never used for decoration.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Every number that changes uses font-variant-numeric: tabular-nums.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Rows, pills, and the ticket panel have no shadow. Only cards lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep one accent per card.",
+      "Do use tabular numerals for every changing number.",
+      "Do preserve visible keyboard focus on every control."
+    ],
+    "donts": [
+      "Don't add a kicker or eyebrow above the page heading.",
+      "Don't use gradient text, glass decoration, or one-sided accent borders.",
+      "Don't introduce a second action color."
+    ]
+  }
+}
